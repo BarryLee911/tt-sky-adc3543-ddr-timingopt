@@ -6,7 +6,7 @@ The original ns delays and guards are NOT scaled down with the clock period.
 from run_tests import *
 import concurrent.futures, csv, itertools
 def compile_timing():
-    cmd=[str(IVER),'-g2012','-s','tb_timing','-o',str(HERE/'tb_timing.vvp'),str(SRC/'adc3542_rx7.v'),str(HERE/'tb_timing.v')]
+    cmd=[str(IVER),'-g2012','-s','tb_timing','-o',str(HERE/'tb_timing.vvp'),str(SRC/'project.v'),str(HERE/'tb_timing.v')]
     p=subprocess.run(cmd,cwd=HERE,capture_output=True,text=True)
     (OUT/'timing_compile.log').write_text(p.stdout+p.stderr,encoding='utf-8')
     save(OUT/'timing_compile.json',dict(command=cmd,exit_code=p.returncode))

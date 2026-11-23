@@ -2,6 +2,8 @@
 
 # ADC3543 native DDR receiver for TinyTapeout SKY130
 
+The complete synthesizable RTL is in [src/project.v](src/project.v). It contains the Tiny Tapeout top, readout core, DDR receiver, and pipelined amplitude accumulator.
+
 [![gds](https://github.com/BarryLee911/tt-sky-adc3542-ddr/actions/workflows/gds.yaml/badge.svg)](https://github.com/BarryLee911/tt-sky-adc3542-ddr/actions/workflows/gds.yaml)
 [![test](https://github.com/BarryLee911/tt-sky-adc3542-ddr/actions/workflows/test.yaml/badge.svg)](https://github.com/BarryLee911/tt-sky-adc3542-ddr/actions/workflows/test.yaml)
 [![ddr-regression](https://github.com/BarryLee911/tt-sky-adc3542-ddr/actions/workflows/ddr-regression.yaml/badge.svg)](https://github.com/BarryLee911/tt-sky-adc3542-ddr/actions/workflows/ddr-regression.yaml)

@@ -10,9 +10,6 @@ project:
   top_module: "tt_um_barrylee911_adc3542_ddr"
   source_files:
     - "project.v"
-    - "project_adc3542_ddr.v"
-    - "adc3542_rx7.v"
-    - "meanabs_pipelined.v"
 pinout:
   ui[0]: "ADC D17: bit0/bit7"
   ui[1]: "ADC D16: bit1/bit8"

@@ -12,7 +12,7 @@ OLD=ROOT/'test/reference/project_12bit.v'
 PROTECTED={
  'test/reference/project_8bit.v':'279db397eecc4afd91e2f172e8bf21a465506f964cbf1438a8e865b14531323e',
  'test/reference/project_12bit.v':'c29208d0cec6146be16f8769a1fccd7e21cd5fefef325d550656d8d3f7501102',
- 'src/meanabs_candidate.v':'41db477363224763b4ed180d3de584f9fff50554051286889c100f782c0ad21f',
+ 'test/reference/meanabs_candidate.v':'41db477363224763b4ed180d3de584f9fff50554051286889c100f782c0ad21f',
  # Reference build (commit 19251b9 src/project_adc3542_ddr.v) with only its module renamed to _orig.
  'test/reference/project_adc3542_ddr_orig.v':'a60e365e43b747d664800e80f42248474621a61178f0df00265b386dc71b405f'}
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -20,7 +20,6 @@ def save(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2),encoding='u
 def integrity():
     result={p:dict(expected=h,actual=sha(ROOT/p)) for p,h in PROTECTED.items()}
     assert all(v['actual']==v['expected'] for v in result.values())
-    assert sha(SRC/'meanabs_candidate.v')==PROTECTED['src/meanabs_candidate.v']
     save(OUT/'protected_hashes.json',result)
     return result
 def prepare():
@@ -57,7 +56,7 @@ def prepare():
     print('PREPARE_PASS',flush=True)
 def compile_all():
     integrity();records=[]
-    common=[str(SRC/p) for p in ['adc3542_rx7.v','meanabs_candidate.v','meanabs_pipelined.v','project_adc3542_ddr.v']]
+    common=[str(SRC/'project.v'),str(ROOT/'test/reference/meanabs_candidate.v')]
     common+=[str(ROOT/'test/reference/project_adc3542_ddr_orig.v'),str(HERE/'pin_equiv.v')]
     for top,opts in [('tb_rx',[]),('tb_config',[]),('tb_levels',[]),('tb_stream',[]),('tb_stream_short',['-Ptb_stream.HANDOFF=17']),('tb_stream_offset',['-Ptb_stream.TWOS=0']),
                      ('tb_stream_level2',['-Ptb_stream.LEVEL=2']),
