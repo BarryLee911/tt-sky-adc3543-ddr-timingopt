@@ -3,7 +3,7 @@ project:
   title: "ADC3543 DDR receiver"
   author: "BarryLee911"
   discord: ""
-  description: "Native seven-wire DDR reception, full 14-bit rectified accumulation and overlap count"
+  description: "Reads 14-bit ADC3543 samples over seven DDR lanes and measures amplitude and folded phase."
   language: "Verilog"
   clock_hz: 80000000
   tiles: "6x2"
