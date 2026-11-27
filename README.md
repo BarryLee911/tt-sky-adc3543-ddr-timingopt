@@ -1,6 +1,8 @@
-# ADC3543 DDR readout for Tiny Tapeout SKY130
+# Amplitude and phase readout for the TI ADC3543
 
-This ASIC reads 14-bit samples directly from a TI ADC3543 and measures the amplitude and relative phase of a periodic signal. Seven data pins carry each sample in two halves. The chip measures amplitude from the mean absolute deviation about midscale and counts sign matches against an internal square wave to measure folded phase. An external source supplies the excitation.
+This Tiny Tapeout SKY130 ASIC reads 14-bit samples of periodic signals directly from a TI ADC3543. In a bioimpedance setup, the chip measures the amplitude and folded phase of the digitized voltage response to an external AC excitation.
+
+Seven data pins carry each sample in two halves. The chip estimates amplitude from the mean absolute deviation about midscale. To measure folded phase, it counts samples whose sign matches an internal square wave.
 
 [![GDS](https://github.com/BarryLee911/tt-sky-adc3543-ddr-timingopt/actions/workflows/gds.yaml/badge.svg)](https://github.com/BarryLee911/tt-sky-adc3543-ddr-timingopt/actions/workflows/gds.yaml)
 [![RTL test](https://github.com/BarryLee911/tt-sky-adc3543-ddr-timingopt/actions/workflows/test.yaml/badge.svg)](https://github.com/BarryLee911/tt-sky-adc3543-ddr-timingopt/actions/workflows/test.yaml)
